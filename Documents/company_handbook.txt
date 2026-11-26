@@ -1,0 +1,124 @@
+VERIDIAN SYSTEMS — COMPANY HANDBOOK
+Version 4.2 | Last Updated: January 2025
+
+=============================================================
+WELCOME
+=============================================================
+
+Welcome to Veridian Systems. We build B2B software that helps operations teams automate their workflows. We're a remote-first company with employees across India, Europe, and the US.
+
+This handbook is your reference for how we work, what we value, and what to expect as a Veridian employee.
+
+=============================================================
+OUR VALUES
+=============================================================
+
+1. Clarity over cleverness — in communication and in code.
+2. Ownership — everyone is responsible for their work end to end.
+3. Async by default — don't interrupt unless it's urgent.
+4. Disagree and commit — raise concerns early, but once decided, move forward together.
+5. No surprises — communicate proactively, especially bad news.
+
+=============================================================
+WORKING HOURS AND FLEXIBILITY
+=============================================================
+
+We are remote-first and results-driven. There are no fixed office hours.
+
+Core overlap window: 11am–3pm IST (all employees are expected to be reachable during this window for collaboration, standups, and meetings).
+
+Outside of core hours, you set your own schedule. What matters is output and communication, not when you're logged in.
+
+If you need extended time off, more than your PTO allows, speak to your manager. We will always try to accommodate genuine personal situations.
+
+=============================================================
+PAID TIME OFF (PTO)
+=============================================================
+
+All full-time employees receive:
+- 18 days of annual leave per year (accrued monthly at 1.5 days/month)
+- 10 public holidays per year (location-based, listed on the internal calendar)
+- 5 sick days per year (no documentation required for up to 3 consecutive days)
+- 2 personal days per year (no reason required, non-accruing)
+
+PTO requests must be submitted at least 5 business days in advance via the HRMS system (hrms.veridian.internal). Emergency exceptions are handled by managers.
+
+Unused annual leave of up to 10 days can be carried over to the next calendar year. Unused sick days and personal days do not carry over.
+
+=============================================================
+COMPENSATION AND REVIEWS
+=============================================================
+
+Performance reviews happen twice a year: in June and December.
+
+- June review: performance feedback + goal-setting for H2
+- December review: performance feedback + compensation adjustment (if applicable)
+
+Compensation adjustments are not guaranteed — they are based on both individual performance and company performance. Band ranges are shared during onboarding.
+
+Salary is paid on the last working day of each month.
+
+=============================================================
+BENEFITS
+=============================================================
+
+Health Insurance:
+- All full-time employees in India are covered under a group health insurance policy (sum insured: ₹5 lakhs per employee, ₹10 lakhs for family floater)
+- Claims are processed through our insurance partner — details are in the Benefits section of the HRMS
+- Insurance is effective from the first day of the month after your joining date
+
+Learning & Development Budget:
+- Each employee receives ₹25,000 per year for courses, books, certifications, or conferences
+- Submit receipts through the HRMS under Expense > L&D
+- Unused L&D budget does not carry over
+
+Internet Reimbursement:
+- ₹1,000/month for home internet costs
+- Submit monthly via HRMS under Expense > Remote Work
+
+Equipment:
+- Laptops are provided on your first day. MacBook Pro is the standard; alternatives are available on request, subject to approval.
+- You may request a second monitor, keyboard, and mouse after completing 3 months
+- Equipment remains company property
+
+=============================================================
+COMMUNICATION TOOLS
+=============================================================
+
+- Slack: primary communication tool (async)
+  - Use threads — don't reply in the main channel
+  - #general is for company-wide announcements only
+  - Mark yourself as Away when offline
+- Linear: issue and project tracking
+- Notion: documentation and wikis
+- Google Workspace: email, calendar, docs, drive
+- Zoom: video calls (only when async doesn't work)
+
+Do not use personal WhatsApp for work communication. Use Slack.
+
+=============================================================
+EXPENSE POLICY
+=============================================================
+
+Reimbursable expenses:
+- Internet, home office equipment (within budget)
+- Work-related travel (flights: economy only, hotel: up to ₹5,000/night in India, up to $120/night internationally)
+- Team meals when entertaining a client or during an off-site (pre-approval required for amounts over ₹3,000)
+- L&D purchases (within annual budget)
+
+Non-reimbursable:
+- Personal meals during regular workdays
+- Gym memberships, phone bills
+- Travel upgrades (business class)
+
+Submit expenses within 30 days of incurrence. Expenses older than 30 days may not be approved.
+
+=============================================================
+CODE OF CONDUCT
+=============================================================
+
+All employees are expected to treat each other with respect. Harassment, discrimination, or bullying of any kind will not be tolerated and may result in immediate termination.
+
+Conflicts should be resolved directly first. If that's not possible, involve your manager or escalate to People Operations at people@veridian.io.
+
+Do not publicly share internal company information, customer data, or financials. This includes on social media, personal blogs, or in conversations outside the company.

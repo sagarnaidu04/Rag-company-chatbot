@@ -1,0 +1,146 @@
+VERIDIAN SYSTEMS — EMPLOYEE ONBOARDING GUIDE
+Version 3.0 | Last Updated: January 2025
+Owner: People Operations
+
+=============================================================
+WELCOME TO YOUR FIRST WEEK
+=============================================================
+
+This guide walks you through everything you need to get set up and productive at Veridian Systems. Follow these steps in order. Your manager and onboarding buddy will be available on Slack if you get stuck.
+
+Your onboarding buddy is assigned automatically and introduced via email on Day 1. They're your go-to person for informal questions for the first 30 days.
+
+=============================================================
+DAY 1 — ACCOUNTS AND ACCESS
+=============================================================
+
+Step 1: Activate your Veridian email
+- You will receive an invite to your personal email from Google Workspace
+- Your work email format is: firstname.lastname@veridian.io
+- Complete the Google account setup and enable 2FA (mandatory)
+
+Step 2: Complete IT setup
+- IT will send a setup checklist via email on Day 1
+- Install all required tools: Slack, 1Password, Tailscale (VPN), Zoom
+- Enable FileVault (Mac) or BitLocker (Windows) — IT will verify
+- Set your device to lock after 5 minutes of inactivity
+
+Step 3: Set up 1Password
+- Your 1Password invite will arrive in your personal email on Day 1
+- Migrate any work-related passwords immediately
+- Never store passwords outside 1Password
+
+Step 4: Join Slack
+- Accept the invite (check your work email)
+- Join these channels: #general, #engineering (if applicable), #product, #your-team-channel, #it-access
+- Set up your profile photo and title
+
+Step 5: Set up Google Workspace
+- Review your Google Drive folder structure (shared with you by IT)
+- Your team's shared drive is accessible from the "Shared drives" section
+
+=============================================================
+DAY 2 — TOOLS AND SYSTEMS
+=============================================================
+
+Step 1: Linear (project tracking)
+- Ask your manager to add you to the relevant Linear team
+- Your workspace is: veridian.linear.app
+- Review the Engineering workflow guide in Notion (linked in #engineering)
+
+Step 2: Notion (internal wiki)
+- Main Notion workspace: veridian.notion.site (internal access only)
+- Key sections to read in Week 1:
+  - Engineering Handbook (if engineer)
+  - Product Handbook (if product/design)
+  - Company Policies
+  - Meeting norms
+
+Step 3: GitHub
+- Request access in #it-access: "Please add [your email] to the Veridian GitHub org"
+- 2FA is mandatory on your GitHub account
+- Review the branching strategy document in the Engineering Handbook
+
+Step 4: AWS / Cloud Access (Engineers only)
+- Access is provisioned by the Engineering Manager after your manager submits a request
+- You will receive IAM credentials via 1Password shared vault
+- Do NOT create personal IAM keys or bypass the provisioned access
+
+=============================================================
+WEEK 1 CHECKLIST
+=============================================================
+
+By end of Week 1, you should have:
+
+[ ] Work email active with 2FA enabled
+[ ] Slack set up, profile complete, key channels joined
+[ ] 1Password set up
+[ ] VPN (Tailscale) installed and tested
+[ ] FileVault/BitLocker enabled on your device
+[ ] Linear access granted
+[ ] Notion access granted, key pages read
+[ ] GitHub access granted, 2FA enabled
+[ ] Met with your manager (1:1 scheduled weekly from Week 1)
+[ ] Met with your onboarding buddy (informal coffee chat)
+[ ] Completed the Security Awareness training (link in the Learning portal)
+[ ] Completed the HRMS profile setup (banking details for payroll, emergency contact, tax info)
+
+=============================================================
+WEEK 2 — GETTING PRODUCTIVE
+=============================================================
+
+By the end of Week 2:
+- You should have your first Linear ticket assigned (your manager will assign a good "starter" task)
+- Join your team's regular rituals (standup, sprint planning, retro)
+- Complete the L&D portal setup and browse available courses
+- Meet at least 3 other people outside your immediate team (your buddy can help make introductions)
+
+=============================================================
+FIRST 30 DAYS — EXPECTATIONS
+=============================================================
+
+We don't expect output in the first week. We do expect:
+- You read the documents you've been pointed to
+- You ask questions when stuck (don't sit on a blocker for more than 2 hours)
+- You show up to scheduled meetings on time
+- You complete onboarding tasks without being chased
+
+After 30 days, your manager will do a brief informal check-in to share early feedback and answer your questions.
+
+=============================================================
+KEY CONTACTS
+=============================================================
+
+IT issues: it@veridian.io or #it-help on Slack
+HR / People Ops: people@veridian.io
+Security incidents: security@veridian.io
+Payroll queries: payroll@veridian.io
+L&D / Expenses: Submit through HRMS at hrms.veridian.internal
+
+=============================================================
+RECURRING COMPANY RITUALS
+=============================================================
+
+- All-Hands Meeting: First Friday of every month, 4pm IST (Zoom link in calendar)
+- Engineering Demo Day: Last Thursday of every sprint (bi-weekly)
+- Quarterly OKR review: Shared via email and Notion at start of each quarter
+- Birthday / Anniversary shoutouts: Posted in #general by People Ops
+
+=============================================================
+FREQUENTLY ASKED QUESTIONS
+=============================================================
+
+Q: When will I get paid for my first month?
+A: Salary is processed on the last working day of the month. If you join mid-month, you'll receive a prorated amount for the days worked.
+
+Q: How do I submit expenses?
+A: Log into HRMS (hrms.veridian.internal), go to Expenses, and submit with a receipt. Expenses must be submitted within 30 days.
+
+Q: Who approves my PTO requests?
+A: Your direct manager approves all PTO via the HRMS system. You'll receive a confirmation email once it's approved.
+
+Q: Do I need to be online during specific hours?
+A: You need to be reachable during the core overlap window: 11am–3pm IST. Outside of that, set your own schedule.
+
+Q: What do I do if I'm sick?
+A: Inform your manager on Slack before the start of your day. No formal documentation is needed for up to 3 consecutive sick days. Mark yourself as out-of-office in Slack and Google Calendar.

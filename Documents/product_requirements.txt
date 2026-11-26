@@ -1,0 +1,171 @@
+VERIDIAN SYSTEMS — PRODUCT REQUIREMENTS DOCUMENT
+Product: Workflow Automation Platform v3.0
+Last Updated: January 2025
+Author: Product Team
+Status: Active Development
+
+=============================================================
+OVERVIEW
+=============================================================
+
+Veridian's core product is the Workflow Automation Platform — a no-code/low-code tool that allows operations teams at B2B companies to automate repetitive processes. Version 3.0 is a significant release focused on reliability, integrations, and a redesigned user experience.
+
+Target customers: Operations managers and team leads at companies with 50–500 employees.
+Core problem we solve: Manual, error-prone processes that waste team time and cause delays.
+
+=============================================================
+KEY PERSONAS
+=============================================================
+
+PERSONA 1: The Ops Manager (Primary)
+- Name: Priya, 34, Operations Lead at a logistics company
+- Tech skill: Medium (comfortable with spreadsheets, some SQL, not a developer)
+- Pain points: Repetitive data entry, cross-team handoff delays, lack of visibility into process status
+- Goal: Automate as much as possible without needing engineering help
+
+PERSONA 2: The IT Admin (Secondary)
+- Name: Rajan, 41, IT Manager
+- Tech skill: High (manages SaaS tools, handles API integrations)
+- Pain points: Shadow IT, inconsistent tool usage, security gaps
+- Goal: Control which tools are connected, monitor usage, ensure compliance
+
+=============================================================
+V3.0 FEATURE SPECIFICATIONS
+=============================================================
+
+--- FEATURE 1: TRIGGER BUILDER (REDESIGN) ---
+
+Status: In Development (Expected: Q1 2025)
+Owner: Aditya (Engineering), Meera (Design)
+
+Description:
+The trigger builder is the entry point for all automations. The current interface requires users to type JSON for advanced triggers, which blocks non-technical users. V3.0 introduces a visual trigger builder with condition blocks.
+
+Requirements:
+- Users can create triggers using a drag-and-drop interface without writing code
+- Supported trigger types: webhook, scheduled (cron), email received, form submission, row added in connected spreadsheet
+- Conditions support: AND, OR, NOT logic (nested up to 3 levels deep)
+- Each trigger must have a test mode that simulates a trigger event without executing the automation
+- Trigger history: last 50 trigger events are logged with status (success/failed/skipped) and timestamp
+
+Acceptance Criteria:
+- A non-technical user (Ops Manager persona) can set up a scheduled trigger with 2 conditions in under 5 minutes, with no documentation
+- Trigger events log is visible on the automation detail page
+- Test mode fires within 3 seconds and shows the trigger payload in the UI
+
+Out of scope for v3.0: Real-time trigger monitoring dashboard (moved to v3.1)
+
+---
+
+FEATURE 2: INTEGRATION HUB ---
+
+Status: In Development (Expected: Q2 2025)
+Owner: Kiran (Engineering), Meera (Design)
+
+Description:
+Customers need to connect 3rd party tools to trigger automations or run steps in their workflows. The Integration Hub centralizes connection management and provides a marketplace of pre-built integrations.
+
+V3.0 integrations (launch set):
+- Google Sheets (read/write rows, watch for changes)
+- Slack (send messages, post to channels)
+- Salesforce (create/update records, query records)
+- Jira (create issues, update status)
+- Gmail (send emails, read emails from label)
+- HTTP (generic webhook caller — for anything else)
+
+Requirements:
+- Each integration has a dedicated connection configuration page (OAuth or API key)
+- IT Admins can see all connected integrations across the workspace and revoke access
+- Connection health is monitored — if a token expires, the user is notified via in-app alert and email
+- New integrations can be added by the team without a platform code change (integration manifest system)
+
+Acceptance Criteria:
+- IT Admin can view all connections and revoke any individual connection within 2 clicks
+- Expired connection notification is sent within 1 hour of token expiry
+- A new integration (Notion) can be onboarded using only the manifest system (no core platform changes required)
+
+Not in v3.0: Custom OAuth app registration, partner-built integrations
+
+---
+
+FEATURE 3: STEP LIBRARY AND TEMPLATES ---
+
+Status: Planning (Expected: Q2 2025)
+Owner: Product Team (TBD engineering owner)
+
+Description:
+Users should not start from scratch every time. A step library provides pre-built action blocks (e.g., "Send Slack message", "Create Jira ticket"). Templates provide complete workflow blueprints for common use cases.
+
+Template examples planned for launch:
+- New employee onboarding workflow (HR team)
+- Bug triage and assignment automation (Engineering team)
+- Monthly data sync from Sheets to CRM
+- Invoice approval process
+
+Requirements:
+- Template gallery is browsable by use case and department
+- Templates can be installed with one click and customized after
+- Each step in the library has documentation visible inline in the editor
+- Users can save their own automations as private or shared templates
+
+Acceptance Criteria:
+- A user can install a template, customize it for their use case, and activate it in under 10 minutes
+- Template gallery loads in under 2 seconds
+
+---
+
+FEATURE 4: AUDIT LOG ---
+
+Status: Planned (Expected: Q3 2025)
+Owner: TBD
+
+Description:
+Enterprise customers require an immutable audit log for compliance. Every automation execution, configuration change, and user action must be logged.
+
+Requirements:
+- Audit log is append-only and cannot be modified or deleted by any user (including admins)
+- Log entries include: timestamp, user, action type, before/after state (for configuration changes), execution ID (for automation runs)
+- Audit log is exportable as CSV or JSON
+- Logs are retained for 3 years
+- Access to audit log requires admin role
+
+This feature is gated behind the Enterprise plan.
+
+=============================================================
+NON-FUNCTIONAL REQUIREMENTS
+=============================================================
+
+Performance:
+- Automation execution must begin within 5 seconds of a trigger event under normal load
+- The UI must have a Lighthouse performance score of 80+ on desktop
+- API response times: p95 < 300ms for all read endpoints
+
+Reliability:
+- Platform uptime SLA: 99.9% (Starter/Growth), 99.99% (Enterprise)
+- Automation retry logic: 3 automatic retries with exponential backoff on step failure
+- All customer data is backed up daily, with 30-day retention
+
+Security:
+- Credentials for integrations are encrypted at rest using AES-256
+- API keys for customer automations rotate every 90 days automatically
+- SOC 2 Type II compliance is required before General Availability of the Enterprise plan
+
+=============================================================
+SUCCESS METRICS (V3.0)
+=============================================================
+
+- 40% increase in new automations created per user per month (vs v2 baseline)
+- < 5% automation failure rate (step-level failures)
+- NPS score > 50 at 30-day post-launch survey
+- 80% of new user activations complete at least one automation in their first week
+
+=============================================================
+OUT OF SCOPE FOR V3.0
+=============================================================
+
+The following are explicitly deferred:
+- Mobile app (iOS/Android)
+- Real-time monitoring dashboard
+- AI-assisted automation builder
+- Partner/marketplace integrations (third-party developers building integrations)
+- On-premise / self-hosted deployment

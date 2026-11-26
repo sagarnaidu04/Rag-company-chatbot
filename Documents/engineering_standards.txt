@@ -1,0 +1,151 @@
+VERIDIAN SYSTEMS — ENGINEERING STANDARDS
+Version 5.1 | Last Updated: January 2025
+Owner: Engineering Leadership
+
+=============================================================
+PURPOSE
+=============================================================
+
+These standards define how engineering works at Veridian Systems. They are not suggestions — they are the baseline for how we write, review, deploy, and operate software. Deviations require team discussion and written justification.
+
+=============================================================
+CODE STYLE AND QUALITY
+=============================================================
+
+Languages and formatting:
+- Backend: Python (primary), Go (for performance-critical services)
+- Frontend: TypeScript + React
+- Infrastructure: Terraform
+- All Python code follows PEP 8 and is auto-formatted with Black (line length: 100)
+- TypeScript uses Prettier with our shared config (in the dotfiles repo)
+- Linting runs in CI — failing lint blocks merge
+
+Naming conventions:
+- Python: snake_case for functions and variables, PascalCase for classes
+- TypeScript: camelCase for variables and functions, PascalCase for components and types
+- Database columns: snake_case
+- Environment variables: SCREAMING_SNAKE_CASE
+- Branch names: type/ticket-id-short-description (e.g., feat/VRD-412-add-webhook-retry)
+
+Documentation:
+- Every public function must have a docstring or JSDoc comment
+- Complex logic must have inline comments explaining the "why," not the "what"
+- All services must have a README.md in the root of the repo
+
+=============================================================
+GIT WORKFLOW
+=============================================================
+
+- We use trunk-based development with short-lived feature branches
+- All work happens in branches; nobody commits directly to main
+- Branch lifetime: ideally < 2 days; anything open more than 5 days must have a written reason
+- Commit messages follow Conventional Commits:
+    feat: add retry logic for webhook delivery
+    fix: resolve null pointer in event parser
+    chore: update boto3 to 1.34.0
+    docs: update deployment guide for new config format
+
+Pull Requests:
+- Every PR requires at least 1 approving review before merge
+- PRs should be < 400 lines of change when possible (split larger changes into stacked PRs)
+- Reviewer SLA: 1 business day for initial review
+- Authors are responsible for resolving comments and merging (not reviewers)
+- PR descriptions must include: what changed, why, and how to test it
+- Link the relevant Linear ticket in the PR description
+
+=============================================================
+TESTING STANDARDS
+=============================================================
+
+Required coverage:
+- New features: unit tests required (target: > 80% coverage on new code)
+- Bug fixes: a test that reproduces the bug must be included with the fix
+- Integration tests for any external API integrations
+
+Testing approach:
+- Write tests before or alongside code, not as an afterthought
+- Tests live in a /tests directory mirroring the source structure
+- Use pytest for Python, Jest for TypeScript
+- Avoid testing implementation details — test behavior and outcomes
+- Mocks are allowed for external dependencies; mock at the boundary, not deep inside
+
+CI requires all tests to pass before a PR can be merged.
+
+=============================================================
+CODE REVIEW CULTURE
+=============================================================
+
+As a reviewer:
+- Focus on logic, correctness, and clarity — not style (that's linting's job)
+- Ask questions rather than demand changes: "What happens if X is null here?"
+- Approve with comments for minor issues (author can resolve at their discretion)
+- Block for correctness issues, security issues, or violations of these standards
+- Complete your review within 1 business day
+
+As an author:
+- Respond to all comments before merging
+- Don't take feedback personally — we're reviewing the code, not you
+- If you disagree, discuss it — don't silently change or ignore
+- Keep PRs small enough that reviewers can engage thoughtfully
+
+=============================================================
+DEPLOYMENT PROCESS
+=============================================================
+
+Environments:
+- dev: auto-deployed from feature branches on push (not always stable)
+- staging: auto-deployed from main on every merge
+- production: manually triggered via CI/CD pipeline (GitHub Actions), requires approval from a Senior Engineer or Tech Lead
+
+Deployment rules:
+- Never deploy to production on Fridays or the day before a public holiday
+- All production deployments must happen during the core overlap window (11am–3pm IST) unless it's an emergency hotfix
+- Deployments must be monitored for at least 30 minutes after release (watch error rates in Datadog)
+- Rollback must be achievable within 5 minutes — if your deployment breaks this, it must not go out
+
+Feature flags:
+- New user-facing features must be deployed behind a feature flag first
+- Use our internal LaunchDarkly configuration (see the feature-flags Notion page)
+- Flags should be cleaned up within 2 weeks of full rollout
+
+=============================================================
+PRODUCTION ACCESS AND INCIDENT RESPONSE
+=============================================================
+
+Production database access:
+- Must be requested via #it-access and approved by the Engineering Manager + Security team
+- Access is time-limited to 7 days
+- All queries run in production must be logged (automatic through our audit system)
+- Use read replicas for any analytical queries; never run heavy queries on the primary
+
+Incident response:
+- Severity 1 (complete outage): alert #incidents channel immediately, page the on-call engineer
+- Severity 2 (significant degradation): post in #incidents within 15 minutes
+- Severity 3 (minor issue, workaround available): create a Linear ticket, fix in next sprint
+- All Sev 1 and Sev 2 incidents require a written post-mortem within 3 business days (blameless, focus on systems)
+
+On-call rotation:
+- All engineers with > 3 months tenure participate in on-call rotation
+- Rotation is weekly, scheduled 2 weeks in advance in PagerDuty
+- On-call engineers must be reachable within 15 minutes during their rotation
+
+=============================================================
+SECURITY IN ENGINEERING
+=============================================================
+
+- Never hardcode secrets in source code. Use environment variables and 1Password Secrets Automation.
+- All secrets are stored in AWS Secrets Manager in production
+- Dependency vulnerabilities: Dependabot PRs must be reviewed within 1 week (critical: 48 hours)
+- OWASP Top 10 is a baseline expectation for any web-facing code — if you don't know what it is, read it
+- Any code handling Tier 3 or Tier 4 data (see Security Policy) must be reviewed by a second engineer
+- SQL queries must use parameterized queries — no string concatenation for queries
+
+=============================================================
+OBSERVABILITY
+=============================================================
+
+- All services emit structured logs (JSON format) to the central log aggregator (Loki)
+- Logs must include: service name, trace ID, user ID (if applicable), event type, and severity
+- Key metrics must be emitted to Datadog: request rate, error rate, latency p50/p95/p99
+- Distributed tracing is implemented via OpenTelemetry (standard instrumentation in the base libraries)
+- Each service must have a Datadog dashboard — create one before your first production deployment

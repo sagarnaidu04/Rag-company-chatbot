@@ -1,0 +1,137 @@
+VERIDIAN SYSTEMS — INFORMATION SECURITY POLICY
+Version 2.1 | Last Updated: January 2025
+Owner: Security & Compliance Team
+
+=============================================================
+PURPOSE AND SCOPE
+=============================================================
+
+This policy defines how Veridian Systems protects its information assets and handles data responsibly. It applies to all employees, contractors, and third parties with access to Veridian systems or data.
+
+Non-compliance may result in disciplinary action, up to and including termination.
+
+=============================================================
+DATA CLASSIFICATION
+=============================================================
+
+All data at Veridian is classified into one of four tiers:
+
+TIER 1 — PUBLIC
+Definition: Information approved for public distribution.
+Examples: Marketing materials, product docs, public blog posts.
+Handling: No restrictions.
+
+TIER 2 — INTERNAL
+Definition: Information for internal use only, but not sensitive.
+Examples: Company policies, internal roadmaps, org charts.
+Handling: Do not share externally without manager approval.
+
+TIER 3 — CONFIDENTIAL
+Definition: Sensitive business or customer information.
+Examples: Customer contracts, financial data, source code, salary information.
+Handling: Encrypt in transit and at rest. Share only on a need-to-know basis. Do not store in personal cloud storage.
+
+TIER 4 — RESTRICTED
+Definition: Highly sensitive information — regulatory, legal, or critical security.
+Examples: PII of customers, security credentials, acquisition-related documents.
+Handling: Access requires explicit approval from a VP or above. All access is logged. Encryption mandatory. Must not leave company-controlled systems.
+
+=============================================================
+ACCESS CONTROL
+=============================================================
+
+- Access to systems is granted on a principle of least privilege — employees get only the access they need for their role.
+- Access requests are submitted via the #it-access Slack channel and approved by the relevant system owner.
+- All production system access requires two-factor authentication (2FA). Any access without 2FA is a policy violation.
+- Shared accounts and shared passwords are prohibited.
+- When an employee leaves the company, their access is revoked within 24 hours of their last day.
+- Production database access for engineers requires a formal access request approved by the Engineering Manager and Security team, valid for a maximum of 7 days at a time.
+
+=============================================================
+PASSWORD POLICY
+=============================================================
+
+- Minimum length: 14 characters
+- Must include: uppercase letter, lowercase letter, number, special character
+- Do not reuse any of your last 10 passwords
+- Passwords must not be written down or stored in plain text
+- Use the company-approved password manager: 1Password (licenses are provided to all employees)
+- Never share your password with anyone, including IT support
+
+=============================================================
+DEVICE SECURITY
+=============================================================
+
+- All company-owned devices must have full-disk encryption enabled (FileVault on Mac, BitLocker on Windows). IT verifies this at setup.
+- Devices must lock automatically after 5 minutes of inactivity.
+- Do not install software not approved by IT without prior written approval.
+- If your device is lost or stolen, report it to it@veridian.io within 1 hour. Remote wipe will be initiated.
+- Do not connect to untrusted public Wi-Fi without using the company VPN. Always use the VPN when working outside your home network.
+
+=============================================================
+VPN POLICY
+=============================================================
+
+- VPN client: Tailscale (installed by IT on all devices during setup)
+- VPN must be active whenever accessing production systems, internal dashboards, or Tier 3/4 data from outside the office
+- Split-tunnel is configured by default — only internal traffic routes through VPN
+
+=============================================================
+HANDLING CUSTOMER DATA
+=============================================================
+
+- Customer data is Tier 3 or Tier 4 by default.
+- Never copy customer data to personal devices, personal cloud storage (Google Drive personal, Dropbox personal, etc.), or non-approved tools.
+- When testing with real data is required, it must be anonymized first. Use the data-masking scripts in the /tools/data-masking repo.
+- Customer data must not be used to train or fine-tune AI models without explicit written consent from the customer.
+- If you accidentally expose customer data (send to wrong person, misconfigured permission, etc.), report it to security@veridian.io immediately. We have a 72-hour breach reporting obligation under GDPR.
+
+=============================================================
+ACCEPTABLE USE
+=============================================================
+
+Permitted:
+- Using company tools for work purposes
+- Reasonable personal use of the internet during work hours (does not compromise security)
+
+Not permitted:
+- Accessing, storing, or distributing illegal content
+- Using company infrastructure for crypto mining or personal commercial activity
+- Circumventing security controls (DLP, MDM, VPN)
+- Using personal AI tools (ChatGPT, Claude via personal accounts, etc.) to process Tier 3 or Tier 4 data
+
+=============================================================
+AI TOOL USAGE POLICY
+=============================================================
+
+Approved AI tools for work use:
+- Claude (via company Anthropic Teams account — login with your veridian.io email)
+- GitHub Copilot (licensed for all engineers)
+
+Restrictions:
+- Do not paste customer data, API keys, internal credentials, or Tier 3/4 content into AI tools
+- Do not use personal AI accounts for work tasks involving internal information
+- All AI-generated code must be reviewed by a human before merging to production
+
+=============================================================
+INCIDENT REPORTING
+=============================================================
+
+If you suspect a security incident (unauthorized access, phishing attempt, data exposure, lost device):
+1. Do not attempt to investigate or fix it yourself
+2. Email security@veridian.io immediately
+3. Notify your manager
+4. Preserve all evidence (emails, logs, screenshots)
+
+Security incidents are never punished if reported promptly and in good faith. Cover-ups are.
+
+=============================================================
+COMPLIANCE
+=============================================================
+
+Veridian Systems is compliant with:
+- GDPR (General Data Protection Regulation) — for EU customer data
+- SOC 2 Type II — annual audit (report available to customers under NDA)
+- ISO 27001 — certification in progress, expected Q3 2025
+
+Employees handling EU customer data must complete GDPR awareness training annually (available on the Learning portal).
